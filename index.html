@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kelulusan - SDN 05 Luhak Nan Duo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #2563eb; 
+            --primary-hover: #1d4ed8;
+            --success: #10b981; 
+            --success-dark: #059669; 
+            --danger: #ef4444;    
+            --dark: #0f172a;
+            --text-muted: #64748b;
+            --bg-input: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f1f5f9; 
+            background-image: url('background.png'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 12px; 
+        }
+
+        .app-card {
+            background: rgba(255, 255, 255, 0.97); 
+            width: 100%;
+            max-width: 450px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.25); 
+            overflow: hidden;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            padding: 28px 20px 16px 20px;
+            text-align: center;
+            color: var(--dark);
+        }
+
+        .header i.school-icon {
+            font-size: 42px;
+            margin-bottom: 10px;
+            color: var(--primary);
+            filter: drop-shadow(0 4px 6px rgba(37, 99, 233, 0.2));
+        }
+
+        .header h1 {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .header .school-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .header .year-info {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(37, 99, 233, 0.08);
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 100px;
+            margin-top: 4px;
+        }
+
+        .content {
+            padding: 0 20px 28px 20px;
+        }
+
+        .tab-container {
+            display: flex;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 14px;
+            margin-bottom: 16px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 11px 8px;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .search-box {
+            display: none;
+            position: relative;
+            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .search-box.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 14px 14px 44px;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 600;
+            border: 2px solid #e2e8f0; 
+            border-radius: 14px;
+            transition: all 0.2s ease;
+            outline: none;
+            color: var(--dark);
+            background: var(--bg-input);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 15px;
+            transition: all 0.2s ease;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(37, 99, 233, 0.1);
+        }
+
+        .search-box input:focus + i {
+            color: var(--primary);
+        }
+
+        .btn-check {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 16px;
+            box-shadow: 0 4px 12px rgba(37, 99, 233, 0.15);
+        }
+
+        .btn-check:active {
+            transform: scale(0.97);
+            background: var(--primary-hover);
+        }
+
+        .loader {
+            display: none;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .result-container {
+            display: none;
+            margin-top: 20px;
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .status-card {
+            border-radius: 20px;
+            padding: 24px 16px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .status-lulus { 
+            background: linear-gradient(145deg, #f0fdf4 0%, #e8f5e9 100%); 
+            border: 2px solid #a7f3d0; 
+            box-shadow: 0 15px 30px -10px rgba(16, 185, 129, 0.2);
+        }
+
+        .status-lulus .student-info {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+        }
+
+        .status-gagal { 
+            background: #fef2f2; 
+            border: 2px solid #fecaca; 
+            box-shadow: 0 15px 30px -10px rgba(239, 68, 68, 0.1); 
+        }
+        
+        .gagal-icon { 
+            background: var(--danger); 
+            color: white; 
+            box-shadow: 0 6px 12px rgba(239, 68, 68, 0.15); 
+        }
+
+        .badge-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            margin: 0 auto 12px;
+        }
+
+        .stamp-container {
+            position: relative;
+            width: 135px; 
+            height: 135px;
+            margin: 0 auto 16px;
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            animation: stampIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes stampGlow {
+            0% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.5)); opacity: 0.95; }
+            50% { transform: scale(1.04); filter: drop-shadow(0 0 18px rgba(5, 150, 105, 0.85)) brightness(1.15); opacity: 1; }
+            100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.5)); opacity: 0.95; }
+        }
+
+        @keyframes stampIn {
+            from { transform: scale(2) rotate(-30deg); opacity: 0; }
+            to { transform: scale(1) rotate(-10deg); opacity: 1; }
+        }
+
+        .lulus-stamp {
+            width: 125px;
+            height: 125px;
+            border: 4px double #059669;
+            border-radius: 50%;
+            color: #059669;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-weight: 900;
+            background: rgba(240, 253, 244, 0.7);
+            animation: stampGlow 1.5s infinite ease-in-out;
+            box-shadow: inset 0 0 0 3px rgba(5, 150, 105, 0.1);
+        }
+
+        .lulus-stamp svg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: spinText 24s linear infinite; 
+        }
+
+        .lulus-stamp svg text {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            fill: #059669;
+            letter-spacing: 1.2px;
+        }
+
+        @keyframes spinText {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .stamp-center {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .stamp-center i {
+            font-size: 15px;
+            margin-bottom: -1px;
+            display: block;
+            color: #059669;
+        }
+
+        .stamp-main-text {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            line-height: 1;
+            margin: 1px 0;
+            transform: scaleX(1.1);
+        }
+
+        .stamp-sub-text {
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-top: 1px solid #059669;
+            padding-top: 1px;
+            font-weight: 700;
+        }
+
+        .status-text {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .status-sub {
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            padding: 0 8px;
+            line-height: 1.45;
+        }
+
+        .student-info {
+            text-align: left;
+            margin-bottom: 20px;
+            background: white;
+            padding: 14px 16px;
+            border-radius: 14px;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.01);
+            border: 1px solid #f1f5f9;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .info-row:last-child { border: none; }
+        .label { color: var(--text-muted); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .value { font-weight: 700; color: var(--dark); font-size: 13.5px; text-align: right; margin-left: 10px; }
+        
+        .high-value {
+            color: var(--success-dark);
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .btn-twibbon {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 700;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px rgba(236, 72, 153, 0.25);
+        }
+
+        .btn-twibbon:active {
+            transform: scale(0.97);
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #0f172a; 
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1.5;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        @media (max-width: 360px) {
+            body { padding: 8px; }
+            .header { padding: 20px 12px 12px 12px; }
+            .content { padding: 0 12px 20px 12px; }
+            .header h1 { font-size: 17px; }
+            .status-text { font-size: 19px; }
+            .lulus-stamp { width: 115px; height: 115px; }
+            .stamp-container { width: 120px; height: 120px; }
+            .stamp-main-text { font-size: 20px; }
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .app-card { box-shadow: none; max-width: 100%; border: none; background: white; backdrop-filter: none; }
+            .header, .tab-container, .input-wrapper, #btnCheck, .footer, .btn-twibbon { display: none !important; }
+            .content { padding: 0; }
+            .result-container { display: block !important; margin: 0; }
+            .status-card { border: 1px solid #cbd5e1; background: white; padding: 20px; border-radius: 12px; }
+            .student-info { background: white; border: 1px solid #cbd5e1; box-shadow: none; }
+            .lulus-stamp { background: white !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-card">
+        <div class="header">
+            <i class="fas fa-graduation-cap school-icon"></i>
+            <h1>Pengumuman Kelulusan</h1>
+            <div class="school-name">SD Negeri 05 Luhak Nan Duo</div>
+            <div class="year-info">Tahun Ajaran 2025/2026</div>
+        </div>
+
+        <div class="content">
+            
+            <div class="tab-container">
+                <button class="tab-btn active" onclick="switchTab('nisn', this)">
+                    <i class="fas fa-id-card"></i> NISN
+                </button>
+                <button class="tab-btn" onclick="switchTab('nama', this)">
+                    <i class="fas fa-user"></i> Nama Siswa
+                </button>
+            </div>
+            
+            <div class="input-wrapper">
+                <div id="boxNisn" class="search-box active">
+                    <input type="tel" id="nisnInput" placeholder="Masukkan 10 digit NISN..." maxlength="10" inputmode="numeric">
+                    <i class="fas fa-id-card"></i>
+                </div>
+                
+                <div id="boxNama" class="search-box">
+                    <input type="text" id="namaInput" placeholder="Masukkan nama lengkap siswa...">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+
+            <button class="btn-check" id="btnCheck" onclick="cekKelulusan()">
+                <span id="btnText">Lihat Hasil</span>
+                <div id="loader" class="loader"></div>
+            </button>
+
+            <div id="resultContainer" class="result-container">
+                <div id="statusCard" class="status-card">
+                    <div id="statusIcon" class="badge-icon"></div>
+                    
+                    <div id="stampContainer" class="stamp-container">
+                        <div class="lulus-stamp">
+                            <svg viewBox="0 0 100 100">
+                                <path id="textPath" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none"></path>
+                                <text><textPath href="#textPath" startOffset="50%" text-anchor="middle">&bull; SDN 05 LUHAK NAN DUO &bull; TA.25/26</textPath></text>
+                            </svg>
+                            <div class="stamp-center">
+                                <i class="fas fa-star"></i>
+                                <div class="stamp-main-text">LULUS</div>
+                                <div class="stamp-sub-text">RESMI</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="statusTitle" class="status-text"></div>
+                    <p id="statusSub" class="status-sub"></p>
+
+                    <div class="student-info">
+                        <div class="info-row">
+                            <span class="label">Nama Lengkap</span>
+                            <span class="value" id="valNama">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">NISN</span>
+                            <span class="value" id="valNisn">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Nilai Rata-Rata</span>
+                            <span class="value" id="valNilai">-</span>
+                        </div>
+                    </div>
+
+                    <a href="https://www.twibbonize.com/kelulusansdn05lnd" target="_blank" class="btn-twibbon">
+                        <i class="fas fa-camera"></i> Rayakan dengan Twibbon
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <strong>SD Negeri 05 Luhak Nan Duo</strong><br>
+        Pasaman Barat, Sumatra Barat &bull; @suciramadhona
+    </div>
+
+    <script src="siswa.js"></script>
+
+    <script>
+        let currentMethod = 'nisn'; 
+
+        function switchTab(method, element) {
+            currentMethod = method;
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            if(element) element.classList.add('active');
+            
+            document.getElementById('boxNisn').classList.remove('active');
+            document.getElementById('boxNama').classList.remove('active');
+            
+            if(method === 'nisn') {
+                document.getElementById('boxNisn').classList.add('active');
+                document.getElementById('namaInput').value = ""; 
+            } else {
+                document.getElementById('boxNama').classList.add('active');
+                document.getElementById('nisnInput').value = ""; 
+            }
+            
+            document.getElementById('resultContainer').style.display = "none";
+        }
+
+        function cekKelulusan() {
+            const inputNisn = document.getElementById('nisnInput').value.trim().toLowerCase();
+            const inputNama = document.getElementById('namaInput').value.trim().toLowerCase();
+            
+            const btnText = document.getElementById('btnText');
+            const loader = document.getElementById('loader');
+            const resultDiv = document.getElementById('resultContainer');
+            
+            if (currentMethod === 'nisn') {
+                if (!inputNisn) { alert("Mohon isi nomor NISN terlebih dahulu!"); return; }
+                if (inputNisn.length < 5) { alert("Nomor NISN terlalu pendek."); return; }
+            } else {
+                if (!inputNama) { alert("Mohon masukkan nama lengkap siswa terlebih dahulu!"); return; }
+                if (inputNama.length < 3) { alert("Masukkan nama pencarian minimal 3 karakter."); return; }
+            }
+
+            // Validasi jika file siswa.js gagal dimuat atau hilang
+            if (typeof dataSiswa === 'undefined') {
+                alert("Error: File 'siswa.js' tidak ditemukan atau gagal dimuat.");
+                return;
+            }
+
+            btnText.innerText = "Memproses...";
+            loader.style.display = "block";
+            resultDiv.style.display = "none";
+
+            setTimeout(() => {
+                let siswaCocok = [];
+
+                for(let i = 0; i < dataSiswa.length; i++) {
+                    const localNisn = dataSiswa[i].nisn ? dataSiswa[i].nisn.toString().trim().toLowerCase() : "";
+                    const localNama = dataSiswa[i].nama ? dataSiswa[i].nama.toString().trim().toLowerCase() : "";
+
+                    if (currentMethod === 'nisn' && localNisn === inputNisn) {
+                        siswaCocok.push(dataSiswa[i]);
+                        break; 
+                    }
+                    
+                    if (currentMethod === 'nama' && (localNama === inputNama || localNama.includes(inputNama))) {
+                        siswaCocok.push(dataSiswa[i]);
+                    }
+                }
+
+                if (siswaCocok.length === 1) {
+                    tampilkanHasil(siswaCocok[0]);
+                } else if (siswaCocok.length > 1) {
+                    alert("Ditemukan " + siswaCocok.length + " nama yang mirip. Mohon gunakan pencarian nomor NISN agar lebih spesifik.");
+                } else {
+                    const infoGagal = currentMethod === 'nisn' ? "NISN '" + document.getElementById('nisnInput').value + "'" : "Nama '" + document.getElementById('namaInput').value + "'";
+                    alert("Data dengan " + infoGagal + " tidak ditemukan. Periksa kembali input Anda.");
+                }
+
+                btnText.innerText = "Lihat Hasil";
+                loader.style.display = "none";
+
+            }, 400); 
+        }
+
+        function tampilkanHasil(data) {
+            const resultDiv = document.getElementById('resultContainer');
+            const statusCard = document.getElementById('statusCard');
+            const statusIcon = document.getElementById('statusIcon');
+            const stampContainer = document.getElementById('stampContainer');
+            const statusTitle = document.getElementById('statusTitle');
+            const statusSub = document.getElementById('statusSub');
+            const valNilai = document.getElementById('valNilai');
+            
+            document.getElementById('valNama').innerText = data.nama.toUpperCase();
+            document.getElementById('valNisn').innerText = data.nisn;
+            valNilai.innerText = data.nilai;
+
+            resultDiv.style.display = "block";
+
+            if (data.status.toUpperCase() === "LULUS") {
+                statusCard.className = "status-card status-lulus";
+                
+                statusIcon.style.display = "none";
+                stampContainer.style.display = "flex";
+
+                statusTitle.innerText = "SELAMAT! KAMU LULUS";
+                statusTitle.style.color = "var(--success-dark)";
+                statusSub.innerText = "Selamat atas keberhasilanmu! Pertahankan dan tingkatkan terus prestasimu di jenjang sekolah berikutnya.";
+                valNilai.className = "value high-value"; 
+                document.querySelector('.btn-twibbon').style.display = "flex";
+
+                // --- CONFETTI WARNA WARNI ---
+                const durasi = 3 * 1000; 
+                const akhir = Date.now() + durasi;
+
+                (function frame() {
+                    confetti({
+                        particleCount: 3,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0, y: 0.85 },
+                        shapes: ['circle'],
+                        scalar: 1.2
+                    });
+                    confetti({
+                        particleCount: 3,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1, y: 0.85 },
+                        shapes: ['circle'],
+                        scalar: 1.2
+                    });
+                    
+                    confetti({
+                        particleCount: 1.5,
+                        spread: 80,
+                        origin: { x: Math.random(), y: Math.random() - 0.2 },
+                        shapes: ['star'],
+                        colors: ['#FFD700', '#FFA500', '#FFBB00']
+                    });
+
+                    if (Date.now() < akhir) {
+                        requestAnimationFrame(frame);
+                    }
+                }());
+
+            } else {
+                statusCard.className = "status-card status-gagal";
+                
+                statusIcon.style.display = "flex";
+                stampContainer.style.display = "none";
+
+                statusIcon.className = "badge-icon gagal-icon";
+                statusIcon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+                statusTitle.innerText = "TIDAK LULUS";
+                statusTitle.style.color = "var(--danger)";
+                statusSub.innerText = "Silakan datang langsung ke sekolah bersama orang tua untuk informasi kelulusan lebih lanjut.";
+                valNilai.className = "value"; 
+                document.querySelector('.btn-twibbon').style.display = "none";
+            }
+            
+            setTimeout(() => {
+                resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+    </script>
+</body>
+</html>
